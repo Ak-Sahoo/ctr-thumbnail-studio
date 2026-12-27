@@ -1,0 +1,39 @@
+{
+  "name": "CTR Thumbnail Design Studio",
+  "short_name": "CTR Studio",
+  "description": "Browser-based YouTube thumbnail studio for Odia, Hindi, and English with 3D curved text, edge-feather blending, transparent PNG export, 12:43 safe-zone guides, and 2MB size check.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141720",
+  "theme_color": "#141720",
+  "lang": "en",
+  "categories": ["graphics", "design", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

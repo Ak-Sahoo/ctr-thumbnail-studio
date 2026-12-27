@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#141720">
+  <meta name="color-scheme" content="dark light">
+  <title>CTR Thumbnail Design Studio — YouTube Thumbnail Maker &amp; Previewer</title>
+  <meta name="description" content="Create high-CTR YouTube thumbnails in Odia, Hindi, and English with 3D curved text, edge-feather blending, transparent PNG export, live YouTube feed preview, 12:43 safe-zone guides, and smart 2MB check right in your browser.">
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CTR Studio">
+
+  <!-- Open Graph / WhatsApp / Facebook Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CTR Thumbnail Design Studio">
+  <meta property="og:title" content="CTR Thumbnail Design Studio — Odia, Hindi &amp; English">
+  <meta property="og:description" content="Free browser-based YouTube thumbnail studio with 3D &amp; curved text, edge-feather blending, transparent PNG export, 12:43 safe-zone guides, 2MB check, and optional AI Script Pack.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="CTR Thumbnail Design Studio — High-CTR YouTube Thumbnail Maker for Odia, Hindi, and English">
+
+  <!-- Twitter / X Share Preview -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CTR Thumbnail Design Studio — Odia, Hindi &amp; English">
+  <meta name="twitter:description" content="Create high-CTR YouTube thumbnails with 3D curved text, edge-feather blending, transparent PNG export, and live feed preview.">
+  <meta name="twitter:image" content="og-image.png">
+  <meta name="twitter:image:alt" content="CTR Thumbnail Design Studio preview card">
+
+  <!-- Fonts: UI (Inter / Odia / Devanagari) + Thumbnail Display + Tabular Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+Bhaina+2:wght@600;700;800&family=Bebas+Neue&family=Hind:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800;900&family=Noto+Sans+Devanagari:wght@600;700;800;900&family=Noto+Sans+Odia:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- 7-Layer Modular Stylesheet Architecture -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/primitives.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Critical boot guard: prevents reload flicker & drawer flash before JS initializes -->
+  <style>
+    html[data-theme="dark"] body.app-loading {
+      background: #141720;
+    }
+    html[data-theme="light"] body.app-loading {
+      background: #F3F5FA;
+    }
+    body.app-loading #app {
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.app-loading * {
+      transition: none !important;
+      animation: none !important;
+    }
+    #app {
+      transition: opacity 150ms ease;
+    }
+  </style>
+</head>
+<body class="app-loading">
+  <a class="skip-link" href="#canvas-stage" data-i18n="skip_to_canvas">Skip to canvas</a>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== TOP STUDIO HEADER ==================== -->
+    <header id="studio-header" class="studio-header" role="banner">
+      <div class="header-group header-group--left">
+        <button
+          id="btn-mobile-menu"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Open project menu"
+          data-i18n-aria="menu_open"
+          title="Menu"
+        >
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="brand-mark" id="brand-logo" aria-label="CTR Thumbnail Design Studio">
+          <svg class="brand-mark__svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdr-card-grad" x1="4" y1="8" x2="23" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3730A3"/>
+                <stop offset="55%" stop-color="#5B21B6"/>
+                <stop offset="100%" stop-color="#4F46E5"/>
+              </linearGradient>
+              <linearGradient id="hdr-spark-grad" x1="18" y1="2" x2="26" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFBEB"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <rect x="0.5" y="0.5" width="27" height="27" rx="6.5" fill="#0F1320" stroke="#334155" stroke-width="1"/>
+            <g transform="rotate(-9 13 15)">
+              <rect x="4" y="8" width="17" height="12.5" rx="3" fill="#1E1B4B" stroke="#FCD34D" stroke-opacity="0.7" stroke-width="0.9"/>
+            </g>
+            <rect x="4.5" y="8.5" width="18" height="13" rx="3.2" fill="url(#hdr-card-grad)" stroke="#A5B4FC" stroke-width="1"/>
+            <path d="M11.6 12.2C11.6 11.4 12.4 11 13.1 11.4L17 13.8C17.7 14.2 17.7 15.2 17 15.6L13.1 18C12.4 18.4 11.6 18 11.6 17.2V12.2Z" fill="#F8FAFC"/>
+            <path d="M22 2.4Q22.7 5.3 25.6 6Q22.7 6.7 22 9.6Q21.3 6.7 18.4 6Q21.3 5.3 22 2.4Z" fill="url(#hdr-spark-grad)"/>
+          </svg>
+          <span class="brand-mark__text mobile-only">CTR Studio</span>
+        </div>
+
+        <div class="project-title-wrap desktop-only">
+          <label class="sr-only" for="project-title-input" data-i18n="project_title_label">Project title</label>
+          <input
+            id="project-title-input"
+            class="project-title-input"
+            type="text"
+            value="Untitled Thumbnail"
+            maxlength="60"
+            spellcheck="false"
+            aria-label="Project title"
+            data-i18n-aria="project_title_label"
+          >
+          <span id="unsaved-dot" class="unsaved-dot" title="All changes saved locally" hidden></span>
+        </div>
+      </div>
+
+      <div class="header-group header-group--center">
+        <div class="btn-cluster" role="group" aria-label="History controls">
+          <button
+            id="btn-undo"
+            class="icon-btn"
+            type="button"
+            disabled
+            aria-label="Undo (Ctrl+Z)"
+            data-i18n-aria="undo"
+            title="Undo (Ctrl+Z)"
+          >
+            <span data-icon="undo"></span>
+          </button>
+          <button
+            id="btn-redo"
+            class="icon-btn"
+            type="button"
+            disabled
+            aria-label="Redo (Ctrl+Y)"
+            data-i18n-aria="redo"
+            title="Redo (Ctrl+Y)"
+          >
+            <span data-icon="redo"></span>
+          </button>
+        </div>
+
+        <span class="header-divider desktop-only" aria-hidden="true"></span>
+
+        <div class="zoom-control desktop-only" role="group" aria-label="Canvas zoom">
+          <button id="btn-zoom-out" class="icon-btn icon-btn--sm" type="button" aria-label="Zoom out" title="Zoom out">
+            <span data-icon="minus"></span>
+          </button>
+          <select id="zoom-select" class="select select--compact mono" aria-label="Zoom level">
+            <option value="fit" selected>Fit</option>
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="1">100%</option>
+            <option value="1.25">125%</option>
+            <option value="1.5">150%</option>
+          </select>
+          <button id="btn-zoom-in" class="icon-btn icon-btn--sm" type="button" aria-label="Zoom in" title="Zoom in">
+            <span data-icon="plus"></span>
+          </button>
+        </div>
+
+        <button
+          id="btn-guides"
+          class="btn btn--ghost btn--sm desktop-only"
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="popover-layer"
+        >
+          <span data-icon="grid"></span>
+          <span class="btn__label" data-i18n="guides">Guides</span>
+        </button>
+
+        <button
+          id="btn-resolution-toggle"
+          class="btn btn--ghost btn--sm mono desktop-only"
+          type="button"
+          title="Switch canvas resolution (720p / 1080p)"
+          aria-label="Toggle canvas resolution"
+        >
+          <span id="resolution-label">720p</span>
+        </button>
+      </div>
+
+      <div class="header-group header-group--right">
+        <button
+          id="btn-ctr-badge"
+          class="badge badge--success badge--interactive"
+          type="button"
+          aria-label="Open CTR Audit panel"
+          title="Open CTR Audit"
+        >
+          <span class="ctr-badge__label desktop-only">CTR</span>
+          <span id="ctr-badge-value" class="mono tabular-nums">--</span>
+        </button>
+
+        <button
+          id="btn-ab-compare"
+          class="btn btn--secondary btn--sm desktop-only"
+          type="button"
+        >
+          <span data-icon="columns"></span>
+          <span class="btn__label" data-i18n="ab_compare">A/B</span>
+        </button>
+
+        <button
+          id="btn-yt-preview"
+          class="btn btn--secondary btn--sm desktop-only"
+          type="button"
+        >
+          <span data-icon="play-square"></span>
+          <span class="btn__label" data-i18n="yt_preview">Preview</span>
+        </button>
+
+        <div class="btn-cluster desktop-only" role="group" aria-label="Workspace preferences">
+          <button
+            id="btn-theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Switch color theme"
+            title="Switch Dark / Light theme"
+          >
+            <span data-icon="sun"></span>
+          </button>
+          <button
+            id="btn-lang-toggle"
+            class="btn btn--ghost btn--sm lang-btn"
+            type="button"
+            aria-label="Switch UI language between English and Odia"
+            title="Switch language (EN / ଓଡ଼ିଆ)"
+          >
+            <span id="lang-label">ଓଡ଼ିଆ</span>
+          </button>
+          <button
+            id="btn-project-menu"
+            class="icon-btn"
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-label="Project menu"
+            title="Project &amp; Shortcuts"
+          >
+            <span data-icon="more-vertical"></span>
+          </button>
+        </div>
+
+        <button
+          id="btn-export-primary"
+          class="btn btn--primary btn--sm"
+          type="button"
+        >
+          <span data-icon="download"></span>
+          <span class="btn__label" data-i18n="export">Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE SHELL ==================== -->
+    <div id="workspace-shell" class="workspace-shell">
+      <!-- Left Tool Rail (Tablet / Laptop / Desktop) -->
+      <nav id="tool-rail" class="tool-rail" aria-label="Studio tools">
+        <button class="rail-tab is-active" type="button" data-tool="templates" aria-pressed="true">
+          <span data-icon="layout-template"></span>
+          <span class="rail-tab__label" data-i18n="tab_templates">Templates</span>
+        </button>
+        <button class="rail-tab" type="button" data-tool="uploads" aria-pressed="false">
+          <span data-icon="upload"></span>
+          <span class="rail-tab__label" data-i18n="tab_uploads">Uploads</span>
+        </button>
+        <button class="rail-tab" type="button" data-tool="text" aria-pressed="false">
+          <span data-icon="type"></span>
+          <span class="rail-tab__label" data-i18n="tab_text">Text</span>
+        </button>
+        <button class="rail-tab" type="button" data-tool="elements" aria-pressed="false">
+          <span data-icon="sparkles"></span>
+          <span class="rail-tab__label" data-i18n="tab_elements">Elements</span>
+        </button>
+        <button class="rail-tab" type="button" data-tool="layers" aria-pressed="false">
+          <span data-icon="layers"></span>
+          <span class="rail-tab__label" data-i18n="tab_layers">Layers</span>
+        </button>
+        <button class="rail-tab" type="button" data-tool="drafts" aria-pressed="false">
+          <span data-icon="bookmark"></span>
+          <span class="rail-tab__label" data-i18n="tab_drafts">Drafts</span>
+        </button>
+
+        <div class="tool-rail__footer">
+          <button
+            id="btn-rail-collapse"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle tool drawer"
+            aria-expanded="true"
+            title="Toggle panel"
+          >
+            <span data-icon="chevron-left"></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Drawer Scrim Backdrop (Tablet / Compact Laptop overlay) -->
+      <div id="drawer-backdrop" class="scrim-backdrop" hidden></div>
+
+      <!-- Collapsible Tool Drawer (Host for active tool panel DOM) -->
+      <aside id="tool-drawer" class="tool-drawer is-open" aria-label="Tool library">
+        <div class="panel-header">
+          <h2 id="drawer-title" class="panel-title" data-i18n="tab_templates">Templates</h2>
+          <button
+            id="btn-drawer-close"
+            class="icon-btn icon-btn--sm"
+            type="button"
+            aria-label="Close tool panel"
+            title="Collapse panel"
+          >
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <div id="drawer-body" class="panel-scroll">
+          <!-- Tool panels are mounted dynamically by js/ui/tool-panels.js -->
+        </div>
+      </aside>
+
+      <!-- Center Interactive Canvas Stage -->
+      <main id="canvas-stage" class="canvas-stage" tabindex="-1" aria-label="Thumbnail canvas stage">
+        <h1 class="sr-only">CTR Thumbnail Design Studio</h1>
+
+        <!-- External File Drag-and-Drop Overlay -->
+        <div id="stage-drop-overlay" class="stage-drop-overlay" hidden aria-hidden="true">
+          <div class="stage-drop-overlay__card">
+            <span data-icon="image-plus"></span>
+            <p class="stage-drop-overlay__title" data-i18n="drop_image_title">Drop image onto canvas</p>
+            <p class="stage-drop-overlay__sub" data-i18n="drop_image_sub">Adds as a movable subject layer</p>
+          </div>
+        </div>
+
+        <!-- Contextual Floating Mini-Bar (Visible when layer selected on desktop/tablet) -->
+        <div id="floating-mini-bar" class="floating-mini-bar" role="toolbar" aria-label="Selected layer quick actions" hidden>
+          <button class="icon-btn icon-btn--sm" type="button" data-action="bring-forward" aria-label="Bring forward" title="Bring forward">
+            <span data-icon="arrow-up"></span>
+          </button>
+          <button class="icon-btn icon-btn--sm" type="button" data-action="send-backward" aria-label="Send backward" title="Send backward">
+            <span data-icon="arrow-down"></span>
+          </button>
+          <button class="icon-btn icon-btn--sm" type="button" data-action="center-h" aria-label="Center horizontally" title="Center horizontally">
+            <span data-icon="align-center-h"></span>
+          </button>
+          <button class="icon-btn icon-btn--sm" type="button" data-action="flip-h" aria-label="Flip horizontally" title="Flip horizontally">
+            <span data-icon="flip-h"></span>
+          </button>
+          <button class="icon-btn icon-btn--sm" type="button" data-action="duplicate" aria-label="Duplicate layer (Ctrl+D)" title="Duplicate (Ctrl+D)">
+            <span data-icon="copy"></span>
+          </button>
+          <button class="icon-btn icon-btn--sm" type="button" data-action="toggle-lock" aria-label="Lock or unlock layer" title="Lock / Unlock">
+            <span data-icon="lock"></span>
+          </button>
+          <button class="icon-btn icon-btn--sm icon-btn--danger" type="button" data-action="delete" aria-label="Delete layer (Delete)" title="Delete">
+            <span data-icon="trash"></span>
+          </button>
+        </div>
+
+        <!-- Canvas Viewport & Frame -->
+        <div id="canvas-viewport" class="canvas-viewport">
+          <div id="canvas-frame" class="canvas-frame">
+            <canvas
+              id="thumbnail-canvas"
+              width="1280"
+              height="720"
+              aria-label="YouTube thumbnail preview canvas"
+            ></canvas>
+
+            <!-- Non-destructive Visual Guides Overlay -->
+            <div id="guides-overlay" class="guides-overlay" aria-hidden="true">
+              <div id="guide-thirds" class="guide-thirds" hidden></div>
+              <div id="guide-safe-margin" class="guide-safe-margin" hidden></div>
+              <div id="guide-timestamp" class="guide-timestamp">
+                <span class="guide-timestamp__zone"></span>
+                <span class="guide-timestamp__pill mono">12:43</span>
+              </div>
+              <div id="guide-snap-x" class="guide-snap guide-snap--x" hidden></div>
+              <div id="guide-snap-y" class="guide-snap guide-snap--y" hidden></div>
+            </div>
+
+            <!-- Screen-Space Selection Box & Resize/Rotate Handles -->
+            <div id="transform-overlay" class="transform-overlay" hidden>
+              <div id="transform-box" class="transform-box">
+                <button class="transform-handle transform-handle--nw" type="button" data-handle="nw" aria-label="Resize top-left"></button>
+                <button class="transform-handle transform-handle--ne" type="button" data-handle="ne" aria-label="Resize top-right"></button>
+                <button class="transform-handle transform-handle--sw" type="button" data-handle="sw" aria-label="Resize bottom-left"></button>
+                <button class="transform-handle transform-handle--se" type="button" data-handle="se" aria-label="Resize bottom-right"></button>
+                <span class="transform-rotate-stem" aria-hidden="true"></span>
+                <button class="transform-handle transform-handle--rotate" type="button" data-handle="rotate" aria-label="Rotate layer"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Quick Toggle Strip Below Stage (Desktop & Tablet) -->
+        <div id="stage-quick-bar" class="stage-quick-bar desktop-only" role="toolbar" aria-label="Quick canvas toggles">
+          <button id="chip-safe-zone" class="chip is-active" type="button" aria-pressed="true">
+            <span data-icon="clock"></span>
+            <span data-i18n="guide_timestamp">Timestamp Safe</span>
+          </button>
+          <button id="chip-thirds" class="chip" type="button" aria-pressed="false">
+            <span data-icon="grid"></span>
+            <span data-i18n="guide_thirds">Thirds Grid</span>
+          </button>
+          <button id="chip-snap" class="chip is-active" type="button" aria-pressed="true">
+            <span data-icon="magnet"></span>
+            <span data-i18n="guide_snap">Snap</span>
+          </button>
+          <button id="chip-fit" class="chip" type="button">
+            <span data-icon="maximize"></span>
+            <span data-i18n="fit_canvas">Fit</span>
+          </button>
+          <button id="btn-tablet-inspector" class="chip chip--accent tablet-inspector-toggle" type="button">
+            <span data-icon="sliders"></span>
+            <span data-i18n="edit_props">Edit / CTR</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- Right Inspector Panel (Properties + CTR Audit) -->
+      <aside id="inspector-panel" class="inspector" aria-label="Properties and CTR audit">
+        <div class="inspector-header">
+          <div id="inspector-tabs" class="segmented-tabs" role="tablist" aria-label="Inspector sections">
+            <button
+              id="tab-props"
+              class="segmented-tabs__tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="inspector-props-view"
+              data-inspector-tab="props"
+              data-i18n="tab_properties"
+            >Properties</button>
+            <button
+              id="tab-ctr"
+              class="segmented-tabs__tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="inspector-ctr-view"
+              data-inspector-tab="ctr"
+              data-i18n="tab_ctr_audit"
+            >CTR Audit</button>
+          </div>
+          <button
+            id="btn-inspector-close"
+            class="icon-btn icon-btn--sm tablet-inspector-toggle"
+            type="button"
+            aria-label="Close inspector"
+          >
+            <span data-icon="x"></span>
+          </button>
+        </div>
+
+        <div id="inspector-body" class="panel-scroll">
+          <div id="inspector-props-view" role="tabpanel" aria-labelledby="tab-props">
+            <!-- Mounted dynamically by js/ui/inspector.js -->
+          </div>
+          <div id="inspector-ctr-view" role="tabpanel" aria-labelledby="tab-ctr" hidden>
+            <!-- Mounted dynamically by js/ui/inspector.js -->
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== MOBILE ACTION STRIP (<768px) ==================== -->
+    <div id="mobile-action-strip" class="mobile-action-strip" role="toolbar" aria-label="Quick layer actions">
+      <!-- Dynamically switches between guide chips and selected layer controls -->
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM SHEET (<768px) ==================== -->
+    <div id="mobile-sheet-backdrop" class="scrim-backdrop scrim-backdrop--sheet" hidden></div>
+    <section id="mobile-bottom-sheet" class="mobile-bottom-sheet" aria-label="Tool and property controls" aria-hidden="true">
+      <div id="sheet-drag-handle" class="sheet-header">
+        <span class="sheet-pill" aria-hidden="true"></span>
+        <div class="sheet-header__row">
+          <h2 id="sheet-title" class="panel-title">Templates</h2>
+          <div class="btn-cluster">
+            <button id="btn-sheet-expand" class="icon-btn icon-btn--sm" type="button" aria-label="Expand or shrink panel" aria-expanded="false">
+              <span data-icon="chevron-up"></span>
+            </button>
+            <button id="btn-sheet-close" class="icon-btn icon-btn--sm" type="button" aria-label="Close panel">
+              <span data-icon="x"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="sheet-body" class="panel-scroll">
+        <!-- Reuses the same drawer/inspector DOM nodes via js/ui/tool-panels.js -->
+      </div>
+    </section>
+
+    <!-- ==================== MOBILE BOTTOM NAV (<768px) ==================== -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile studio tools">
+      <button class="mobile-nav-btn" type="button" data-mobile-tab="templates" aria-pressed="false">
+        <span data-icon="layout-template"></span>
+        <span class="mobile-nav-btn__label" data-i18n="mob_templates">Tmpl</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-tab="uploads" aria-pressed="false">
+        <span data-icon="upload"></span>
+        <span class="mobile-nav-btn__label" data-i18n="mob_uploads">Upload</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-tab="text" aria-pressed="false">
+        <span data-icon="type"></span>
+        <span class="mobile-nav-btn__label" data-i18n="mob_text">Text</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-tab="elements" aria-pressed="false">
+        <span data-icon="sparkles"></span>
+        <span class="mobile-nav-btn__label" data-i18n="mob_elements">FX</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-tab="layers" aria-pressed="false">
+        <span data-icon="layers"></span>
+        <span class="mobile-nav-btn__label" data-i18n="mob_layers">Layers</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-tab="edit" aria-pressed="false">
+        <span data-icon="sliders"></span>
+        <span class="mobile-nav-btn__label" data-i18n="mob_edit">Edit</span>
+      </button>
+    </nav>
+
+    <!-- ==================== DESKTOP / TABLET STATUS BAR ==================== -->
+    <footer id="status-bar" class="status-bar" role="contentinfo">
+      <div class="status-bar__group">
+        <span id="save-status-dot" class="status-dot status-dot--saved" aria-hidden="true"></span>
+        <span id="save-status-text" class="status-bar__text" aria-live="polite" data-i18n="status_saved">Saved locally</span>
+        <span class="status-bar__sep" aria-hidden="true">•</span>
+        <span id="status-zoom" class="mono tabular-nums status-bar__text">Fit</span>
+      </div>
+
+      <div class="status-bar__group">
+        <span id="status-dimensions" class="mono tabular-nums status-bar__text">1280 × 720 px</span>
+        <span id="status-filesize" class="badge badge--neutral mono tabular-nums">JPG ~-- KB / 2 MB</span>
+      </div>
+
+      <div class="status-bar__group">
+        <span id="status-layer-info" class="mono tabular-nums status-bar__text" data-i18n="status_canvas_selected">Canvas selected</span>
+        <button id="btn-shortcuts" class="icon-btn icon-btn--xs" type="button" aria-label="Keyboard shortcuts and help" title="Shortcuts &amp; Help (?)">
+          <span data-icon="help-circle"></span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- ==================== OVERLAYS, MODALS & NOTIFICATIONS ==================== -->
+    <div id="popover-layer" class="popover-layer" aria-live="polite"></div>
+    <div id="modal-layer" class="modal-layer" hidden></div>
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+    <div id="loading-overlay" class="loading-overlay" hidden aria-live="assertive" aria-busy="true">
+      <div class="loading-card">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Processing…</span>
+      </div>
+    </div>
+
+    <!-- Hidden File Inputs for Reliable Upload & JSON Import -->
+    <input id="input-bg-upload" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/gif" tabindex="-1">
+    <input id="input-subject-upload" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" tabindex="-1">
+    <input id="input-json-import" class="sr-only" type="file" accept="application/json,.json" tabindex="-1">
+  </div>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript Required:</strong> CTR Thumbnail Design Studio requires JavaScript to render the canvas editor and export thumbnails.
+      (ଏହି ୱେବ୍ ଆପ୍ ଚଲାଇବା ପାଇଁ JavaScript ଅନିବାର୍ଯ୍ୟ।)
+    </div>
+  </noscript>
+
+  <script>
+    window.setTimeout(function () {
+      if (document.body) document.body.classList.remove('app-loading');
+    }, 1500);
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
