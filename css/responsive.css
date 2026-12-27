@@ -1,0 +1,365 @@
+/* =========================================================
+   CTR THUMBNAIL DESIGN STUDIO — RESPONSIVE DESIGN ENGINE
+   Mobile-First | Fluid Breakpoints + Container Queries
+   ========================================================= */
+
+/* ---------- 0px+ : SMALL MOBILE SAFEGUARDS ---------- */
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  font-size: 1rem; /* Prevents iOS auto-zoom on focus */
+}
+
+@media (max-width: 419px) {
+  .brand-mark__text {
+    display: none;
+  }
+
+  .studio-header {
+    padding-inline: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .header-group--right {
+    gap: var(--space-1);
+  }
+
+  #btn-export-primary {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* ---------- CONTAINER QUERIES (Reflow inside Drawer / Sheet / Modal) ---------- */
+@container (min-width: 420px) {
+  .template-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .element-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .asset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shortcut-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 680px) {
+  .template-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .element-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .yt-meta-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 0.7fr);
+  }
+}
+
+/* ---------- 480px+ : LARGE MOBILE ---------- */
+@media (min-width: 480px) {
+  .modal-layer:not([hidden]) {
+    align-items: center;
+    padding: var(--space-4);
+  }
+
+  .modal {
+    width: min(94vw, 560px);
+    max-height: 90dvh;
+    margin: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal--sm {
+    width: min(94vw, 440px);
+  }
+
+  .modal--wide {
+    width: min(94vw, 760px);
+  }
+
+  .ab-compare-grid:not(.ab-compare-grid--feed) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 768px+ : TABLET ---------- */
+@media (min-width: 768px) {
+  :root {
+    --header-h: 54px;
+  }
+
+  .mobile-only,
+  .mobile-action-strip,
+  .mobile-bottom-sheet,
+  .mobile-bottom-nav,
+  .scrim-backdrop--sheet {
+    display: none;
+  }
+
+  .desktop-only {
+    display: inline-flex;
+  }
+
+  .header-divider.desktop-only {
+    display: block;
+  }
+
+  .stage-quick-bar.desktop-only {
+    display: flex;
+  }
+
+  /* Compact Tablet Header fit (avoids overflow at 768px) */
+  .project-title-wrap.desktop-only,
+  .zoom-control.desktop-only,
+  .header-divider.desktop-only,
+  #btn-resolution-toggle.desktop-only {
+    display: none;
+  }
+
+  .studio-header {
+    padding-inline: var(--space-3);
+  }
+
+  .app-shell {
+    grid-template-rows: var(--header-h) minmax(0, 1fr) var(--status-h);
+  }
+
+  .workspace-shell {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .tool-rail,
+  .status-bar {
+    display: flex;
+  }
+
+  /* Slide-over Tool Drawer & Inspector on Tablet */
+  .tool-drawer,
+  .inspector {
+    display: flex;
+    position: fixed;
+    top: var(--header-h);
+    bottom: var(--status-h);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-drawer);
+    transition: transform var(--transition-base), visibility var(--transition-base);
+    visibility: hidden;
+  }
+
+  .tool-drawer {
+    left: var(--rail-w);
+    width: 290px;
+    transform: translateX(-115%);
+  }
+
+  .tool-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .inspector {
+    right: 0;
+    width: 300px;
+    transform: translateX(108%);
+  }
+
+  .inspector.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .tablet-inspector-toggle {
+    display: inline-flex;
+  }
+
+  .modal--preview {
+    width: min(94vw, 960px);
+  }
+
+  .modal--compare {
+    width: min(94vw, 940px);
+  }
+
+  .toast-container {
+    bottom: calc(var(--status-h) + var(--space-4));
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: var(--text-body);
+  }
+
+  .select--compact {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ---------- 1024px+ : COMPACT LAPTOP ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 56px;
+  }
+
+  /* Restore full header controls at laptop width */
+  .project-title-wrap.desktop-only,
+  .zoom-control.desktop-only,
+  #btn-resolution-toggle.desktop-only {
+    display: inline-flex;
+  }
+
+  .project-title-wrap.desktop-only {
+    max-width: 156px;
+  }
+
+  .header-divider.desktop-only {
+    display: block;
+  }
+
+  .workspace-shell {
+    grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--inspector-w);
+  }
+
+  .inspector {
+    position: static;
+    width: auto;
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .tablet-inspector-toggle {
+    display: none;
+  }
+
+  .modal--preview {
+    width: min(92vw, 1120px);
+  }
+}
+
+/* ---------- 1280px+ : FULL 4-COLUMN DESKTOP STUDIO ---------- */
+@media (min-width: 1280px) {
+  .project-title-wrap.desktop-only {
+    max-width: 220px;
+  }
+
+  .workspace-shell {
+    grid-template-columns: var(--rail-w) var(--drawer-w) minmax(0, 1fr) var(--inspector-w);
+  }
+
+  .workspace-shell.is-drawer-collapsed {
+    grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--inspector-w);
+  }
+
+  .tool-drawer {
+    position: static;
+    width: auto;
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .workspace-shell.is-drawer-collapsed .tool-drawer {
+    display: none;
+  }
+}
+
+/* ---------- 1536px+ : LARGE DESKTOP ---------- */
+@media (min-width: 1536px) {
+  :root {
+    --drawer-w: 296px;
+    --inspector-w: 320px;
+  }
+
+  .canvas-frame {
+    max-width: 1120px;
+  }
+}
+
+/* ---------- SHORT LANDSCAPE MOBILE ---------- */
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --header-h: 44px;
+    --mobile-nav-h: 46px;
+  }
+
+  .mobile-nav-btn__label {
+    display: none;
+  }
+
+  .mobile-bottom-sheet {
+    top: var(--header-h);
+    bottom: 0;
+    left: auto;
+    right: 0;
+    width: 290px;
+    height: auto;
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid var(--border-strong);
+    border-radius: 0;
+    transform: translateX(108%);
+  }
+
+  .mobile-bottom-sheet.is-open {
+    transform: translateX(0);
+  }
+
+  .mobile-bottom-sheet.is-expanded {
+    height: auto;
+    width: min(82vw, 380px);
+  }
+}
+
+/* ---------- INPUT CAPABILITY ADAPTATIONS ---------- */
+@media (pointer: coarse) {
+  .btn,
+  .icon-btn,
+  .rail-tab,
+  .mobile-nav-btn {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  .icon-btn--xs {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .transform-handle::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
